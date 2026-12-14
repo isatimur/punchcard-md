@@ -1,0 +1,52 @@
+{
+  "name": "punchcard-md",
+  "version": "0.1.0",
+  "description": "Give your agent your reward, get loyalty punch cards to print and cut. Agent skill and zero-dependency Node CLI.",
+  "type": "module",
+  "bin": {
+    "punchcard-md": "cli/punchcard-md.mjs"
+  },
+  "files": [
+    "cli",
+    "schema",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "skill-kit check",
+    "print-check": "skill-kit print-check",
+    "site": "node scripts/build-site.mjs",
+    "og": "skill-kit og",
+    "shots": "skill-kit shots"
+  },
+  "devDependencies": {
+    "skill-kit": "github:isatimur/skill-kit#v1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "print",
+    "html",
+    "pdf",
+    "agent-skill",
+    "claude-code",
+    "claude-skill",
+    "skills",
+    "cli"
+  ],
+  "author": "Timur Isachenko (https://github.com/isatimur)",
+  "homepage": "https://isatimur.github.io/punchcard-md/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isatimur/punchcard-md.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isatimur/punchcard-md/issues"
+  },
+  "license": "MIT",
+  "skill-kit": { "iconBg": "#fbf0e2" }
+}

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ことりパン · punch cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&amp;family=Jost:wght@300;400;500&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--page-w:210mm;--page-h:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d9d7d2;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:32px 16px;display:flex;flex-direction:column;align-items:center;gap:36px}
+.sheetbox{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.cap{font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#4a4843}
+.sheet{position:relative;flex:none;background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12),0 14px 34px rgba(0,0,0,.16)}
+.marks{position:absolute;left:0;top:0;pointer-events:none}
+.pos{position:absolute}
+.face{position:relative;width:calc(var(--cw) + 2*var(--bl));height:calc(var(--ch) + 2*var(--bl));overflow:hidden;flex:none}
+.trim{position:absolute;left:var(--bl);top:var(--bl);width:var(--cw);height:var(--ch);display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
+  padding:calc(var(--k)*4.2mm) calc(var(--k)*5mm);font-size:calc(var(--k)*10pt*var(--scale,1));overflow-wrap:anywhere}
+.hd{flex:none;display:flex;align-items:center;gap:.7em}
+.mark{flex:none;display:grid;place-items:center;width:3.1em;height:3.1em;line-height:1}
+.mark .ico{width:100%;height:100%}
+.mark .txt{font-size:1.5em;font-weight:700}
+.nm{min-width:0}
+.face.back .biz{font-size:1.2em}
+.face.back .hd{margin-bottom:0}
+.biz{line-height:1.05}
+.sub{margin-top:.25em}
+.stamps{list-style:none;flex:none;display:grid;grid-template-columns:repeat(var(--cols),var(--d));gap:var(--g);justify-content:space-between;align-content:center;margin:calc(var(--k)*2mm) 0 calc(var(--k)*1.2mm)}
+.slot{position:relative;display:grid;place-items:center;width:var(--d);height:var(--d);border-radius:50%}
+.slot .ico{width:56%;height:56%;opacity:.3}
+.slot .txt{font-size:calc(var(--d)*.5);font-weight:700;opacity:.3;line-height:1}
+.slot.gift .ico,.slot.gift .txt{opacity:1}
+.slot.on .ico,.slot.on .txt{display:none}
+.slot.on::after{content:"";position:absolute;inset:18%;border-radius:50%}
+.reward{flex:none}
+.rowend{flex:none;margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:1em}
+.serial{font-variant-numeric:tabular-nums;white-space:nowrap}
+.backtext{flex:1 1 auto;min-height:0;overflow:hidden;margin-top:calc(var(--k)*2.2mm)}
+.backtext p+p,.backtext p+ul,.backtext ul+p{margin-top:.5em}
+.backtext ul{list-style:none}
+.backtext li{position:relative;padding-inline-start:1.1em}
+.backtext li::before{content:"–";position:absolute;inset-inline-start:0}
+.terms{flex:none;margin-top:calc(var(--k)*1.6mm)}
+.pair{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+.preview .face{box-shadow:0 1px 3px rgba(0,0,0,.14),0 12px 28px rgba(0,0,0,.16)}
+@media print{
+  body{background:none;padding:0;display:block;width:var(--page-w)}
+  .cap{display:none}
+  .sheetbox{break-after:page}
+  .sheetbox:last-child{break-after:auto}
+  .sheet{box-shadow:none}
+}
+
+.theme-noir{color:#cfa95a;font-family:"Jost","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans JP",sans-serif;
+  background:radial-gradient(130% 110% at 30% 0,#2a241c 0,#15120f 60%,#0d0b09 100%)}
+.theme-noir .trim::before{content:"";position:absolute;inset:calc(var(--k)*2mm);border:calc(var(--k)*.3mm) solid #cfa95a;box-shadow:0 0 0 calc(var(--k)*.7mm) #15120f,0 0 0 calc(var(--k)*.95mm) rgba(207,169,90,.45);z-index:-1}
+.theme-noir .trim{padding:calc(var(--k)*5.2mm) calc(var(--k)*6.4mm) calc(var(--k)*4.6mm)}
+.theme-noir .hd{flex-direction:row;justify-content:center;gap:.6em;text-align:center}
+.theme-noir .mark{width:1.9em;height:1.9em;color:#cfa95a}
+.theme-noir .biz{font-family:"Cormorant Garamond","Iowan Old Style",Georgia,serif;font-weight:700;font-size:1.5em;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding-inline-start:.2em}
+.theme-noir .sub{font-size:.52em;font-weight:400;letter-spacing:.34em;text-transform:uppercase;text-align:center;opacity:.8}
+.theme-noir .stamps{justify-content:center;gap:var(--g)}
+.theme-noir .slot{border:calc(var(--k)*.28mm) solid #cfa95a}
+.theme-noir .slot .ico,.theme-noir .slot .txt{color:#cfa95a}
+.theme-noir .slot.gift{box-shadow:0 0 0 calc(var(--k)*.5mm) #15120f,0 0 0 calc(var(--k)*.75mm) #cfa95a}
+.theme-noir .slot.on{background:rgba(207,169,90,.45)}
+.theme-noir .slot.on::after{background:#15120f;inset:30%}
+.theme-noir .reward{font-family:"Cormorant Garamond","Iowan Old Style",Georgia,serif;font-style:italic;font-weight:500;font-size:1.02em;text-align:center;margin-top:.3em;color:#e7d3a3}
+.theme-noir .rowend{justify-content:center}
+.theme-noir .serial{font-size:.5em;letter-spacing:.4em;font-weight:500;opacity:.75}
+.theme-noir.back .hd{flex-direction:row;justify-content:center}
+.theme-noir.back .mark{width:1.6em;height:1.6em}
+.theme-noir .backtext{font-size:.74em;line-height:1.4;font-weight:300;letter-spacing:.04em;text-align:center;color:#e7d3a3}
+.theme-noir .backtext li{padding-inline-start:0}
+.theme-noir .backtext li::before{content:none}
+.theme-noir .terms{font-size:.5em;letter-spacing:.1em;text-transform:uppercase;text-align:center;opacity:.8;line-height:1.4}
+
+</style>
+</head>
+<body>
+<div class="sheetbox"><p class="cap">Sheet 1 of 1 · front</p>
+<section class="sheet front" style="width:210mm;height:296.8mm"><svg class="marks" width="210mm" height="297mm" viewBox="0 0 210 297" aria-hidden="true"><path d="M4.199999999999999 28.5H6.6M102.4 28.5H104.80000000000001M4.199999999999999 79.5H6.6M102.4 79.5H104.80000000000001M10 22.700000000000003V25.1M10 82.9V85.30000000000001M99 22.700000000000003V25.1M99 82.9V85.30000000000001M105.19999999999999 28.5H107.6M203.4 28.5H205.8M105.19999999999999 79.5H107.6M203.4 79.5H205.8M111 22.700000000000003V25.1M111 82.9V85.30000000000001M200 22.700000000000003V25.1M200 82.9V85.30000000000001M4.199999999999999 91.5H6.6M102.4 91.5H104.80000000000001M4.199999999999999 142.5H6.6M102.4 142.5H104.80000000000001M10 85.69999999999999V88.1M10 145.9V148.3M99 85.69999999999999V88.1M99 145.9V148.3M105.19999999999999 91.5H107.6M203.4 91.5H205.8M105.19999999999999 142.5H107.6M203.4 142.5H205.8M111 85.69999999999999V88.1M111 145.9V148.3M200 85.69999999999999V88.1M200 145.9V148.3M4.199999999999999 154.5H6.6M102.4 154.5H104.80000000000001M4.199999999999999 205.5H6.6M102.4 205.5H104.80000000000001M10 148.7V151.1M10 208.9V211.3M99 148.7V151.1M99 208.9V211.3M105.19999999999999 154.5H107.6M203.4 154.5H205.8M105.19999999999999 205.5H107.6M203.4 205.5H205.8M111 148.7V151.1M111 208.9V211.3M200 148.7V151.1M200 208.9V211.3M4.199999999999999 217.5H6.6M102.4 217.5H104.80000000000001M4.199999999999999 268.5H6.6M102.4 268.5H104.80000000000001M10 211.7V214.1M10 271.9V274.29999999999995M99 211.7V214.1M99 271.9V274.29999999999995M105.19999999999999 217.5H107.6M203.4 217.5H205.8M105.19999999999999 268.5H107.6M203.4 268.5H205.8M111 211.7V214.1M111 271.9V274.29999999999995M200 211.7V214.1M200 271.9V274.29999999999995" fill="none" stroke="#000" stroke-width=".18"/></svg>
+<div class="pos" data-card="1" style="left:7mm;top:25.5mm"><div class="face front theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2><p class="sub" dir="auto">小さな町のパン屋</p></div></header>
+<ol class="stamps"><li class="slot on"><span class="txt" dir="auto">パ</span></li><li class="slot on"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot gift"><span class="txt" dir="auto">パ</span></li></ol>
+<p class="reward" dir="auto">七個お買い上げで、八個目は無料です。</p>
+<div class="rowend"><span></span><span class="serial">KP0001</span></div>
+</div></div></div>
+<div class="pos" data-card="2" style="left:108mm;top:25.5mm"><div class="face front theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2><p class="sub" dir="auto">小さな町のパン屋</p></div></header>
+<ol class="stamps"><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot gift"><span class="txt" dir="auto">パ</span></li></ol>
+<p class="reward" dir="auto">七個お買い上げで、八個目は無料です。</p>
+<div class="rowend"><span></span><span class="serial">KP0002</span></div>
+</div></div></div>
+<div class="pos" data-card="3" style="left:7mm;top:88.5mm"><div class="face front theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2><p class="sub" dir="auto">小さな町のパン屋</p></div></header>
+<ol class="stamps"><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot gift"><span class="txt" dir="auto">パ</span></li></ol>
+<p class="reward" dir="auto">七個お買い上げで、八個目は無料です。</p>
+<div class="rowend"><span></span><span class="serial">KP0003</span></div>
+</div></div></div>
+<div class="pos" data-card="4" style="left:108mm;top:88.5mm"><div class="face front theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2><p class="sub" dir="auto">小さな町のパン屋</p></div></header>
+<ol class="stamps"><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot gift"><span class="txt" dir="auto">パ</span></li></ol>
+<p class="reward" dir="auto">七個お買い上げで、八個目は無料です。</p>
+<div class="rowend"><span></span><span class="serial">KP0004</span></div>
+</div></div></div>
+<div class="pos" data-card="5" style="left:7mm;top:151.5mm"><div class="face front theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2><p class="sub" dir="auto">小さな町のパン屋</p></div></header>
+<ol class="stamps"><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot gift"><span class="txt" dir="auto">パ</span></li></ol>
+<p class="reward" dir="auto">七個お買い上げで、八個目は無料です。</p>
+<div class="rowend"><span></span><span class="serial">KP0005</span></div>
+</div></div></div>
+<div class="pos" data-card="6" style="left:108mm;top:151.5mm"><div class="face front theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2><p class="sub" dir="auto">小さな町のパン屋</p></div></header>
+<ol class="stamps"><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot gift"><span class="txt" dir="auto">パ</span></li></ol>
+<p class="reward" dir="auto">七個お買い上げで、八個目は無料です。</p>
+<div class="rowend"><span></span><span class="serial">KP0006</span></div>
+</div></div></div>
+<div class="pos" data-card="7" style="left:7mm;top:214.5mm"><div class="face front theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2><p class="sub" dir="auto">小さな町のパン屋</p></div></header>
+<ol class="stamps"><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot gift"><span class="txt" dir="auto">パ</span></li></ol>
+<p class="reward" dir="auto">七個お買い上げで、八個目は無料です。</p>
+<div class="rowend"><span></span><span class="serial">KP0007</span></div>
+</div></div></div>
+<div class="pos" data-card="8" style="left:108mm;top:214.5mm"><div class="face front theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2><p class="sub" dir="auto">小さな町のパン屋</p></div></header>
+<ol class="stamps"><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot"><span class="txt" dir="auto">パ</span></li><li class="slot gift"><span class="txt" dir="auto">パ</span></li></ol>
+<p class="reward" dir="auto">七個お買い上げで、八個目は無料です。</p>
+<div class="rowend"><span></span><span class="serial">KP0008</span></div>
+</div></div></div>
+</section></div>
+<div class="sheetbox"><p class="cap">Sheet 1 of 1 · back · flip on the long edge</p>
+<section class="sheet back" style="width:210mm;height:296.8mm"><svg class="marks" width="210mm" height="297mm" viewBox="0 0 210 297" aria-hidden="true"><path d="M105.19999999999999 28.5H107.6M203.4 28.5H205.8M105.19999999999999 79.5H107.6M203.4 79.5H205.8M111 22.700000000000003V25.1M111 82.9V85.30000000000001M200 22.700000000000003V25.1M200 82.9V85.30000000000001M4.199999999999999 28.5H6.6M102.4 28.5H104.80000000000001M4.199999999999999 79.5H6.6M102.4 79.5H104.80000000000001M10 22.700000000000003V25.1M10 82.9V85.30000000000001M99 22.700000000000003V25.1M99 82.9V85.30000000000001M105.19999999999999 91.5H107.6M203.4 91.5H205.8M105.19999999999999 142.5H107.6M203.4 142.5H205.8M111 85.69999999999999V88.1M111 145.9V148.3M200 85.69999999999999V88.1M200 145.9V148.3M4.199999999999999 91.5H6.6M102.4 91.5H104.80000000000001M4.199999999999999 142.5H6.6M102.4 142.5H104.80000000000001M10 85.69999999999999V88.1M10 145.9V148.3M99 85.69999999999999V88.1M99 145.9V148.3M105.19999999999999 154.5H107.6M203.4 154.5H205.8M105.19999999999999 205.5H107.6M203.4 205.5H205.8M111 148.7V151.1M111 208.9V211.3M200 148.7V151.1M200 208.9V211.3M4.199999999999999 154.5H6.6M102.4 154.5H104.80000000000001M4.199999999999999 205.5H6.6M102.4 205.5H104.80000000000001M10 148.7V151.1M10 208.9V211.3M99 148.7V151.1M99 208.9V211.3M105.19999999999999 217.5H107.6M203.4 217.5H205.8M105.19999999999999 268.5H107.6M203.4 268.5H205.8M111 211.7V214.1M111 271.9V274.29999999999995M200 211.7V214.1M200 271.9V274.29999999999995M4.199999999999999 217.5H6.6M102.4 217.5H104.80000000000001M4.199999999999999 268.5H6.6M102.4 268.5H104.80000000000001M10 211.7V214.1M10 271.9V274.29999999999995M99 211.7V214.1M99 271.9V274.29999999999995" fill="none" stroke="#000" stroke-width=".18"/></svg>
+<div class="pos" data-card="1" style="left:108mm;top:25.5mm"><div class="face back theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2></div></header>
+<div class="backtext"><p dir="auto">ご来店のたびにカードをお出しください。</p>
+<p dir="auto">八つのスタンプがそろったら、次のパンを一つ差し上げます。</p></div>
+<p class="terms" dir="auto">一回のお会計につきスタンプ一つ。他のサービスとの併用はできません。</p>
+<div class="rowend"><span></span><span class="serial">KP0001</span></div>
+</div></div></div>
+<div class="pos" data-card="2" style="left:7mm;top:25.5mm"><div class="face back theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2></div></header>
+<div class="backtext"><p dir="auto">ご来店のたびにカードをお出しください。</p>
+<p dir="auto">八つのスタンプがそろったら、次のパンを一つ差し上げます。</p></div>
+<p class="terms" dir="auto">一回のお会計につきスタンプ一つ。他のサービスとの併用はできません。</p>
+<div class="rowend"><span></span><span class="serial">KP0002</span></div>
+</div></div></div>
+<div class="pos" data-card="3" style="left:108mm;top:88.5mm"><div class="face back theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2></div></header>
+<div class="backtext"><p dir="auto">ご来店のたびにカードをお出しください。</p>
+<p dir="auto">八つのスタンプがそろったら、次のパンを一つ差し上げます。</p></div>
+<p class="terms" dir="auto">一回のお会計につきスタンプ一つ。他のサービスとの併用はできません。</p>
+<div class="rowend"><span></span><span class="serial">KP0003</span></div>
+</div></div></div>
+<div class="pos" data-card="4" style="left:7mm;top:88.5mm"><div class="face back theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2></div></header>
+<div class="backtext"><p dir="auto">ご来店のたびにカードをお出しください。</p>
+<p dir="auto">八つのスタンプがそろったら、次のパンを一つ差し上げます。</p></div>
+<p class="terms" dir="auto">一回のお会計につきスタンプ一つ。他のサービスとの併用はできません。</p>
+<div class="rowend"><span></span><span class="serial">KP0004</span></div>
+</div></div></div>
+<div class="pos" data-card="5" style="left:108mm;top:151.5mm"><div class="face back theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2></div></header>
+<div class="backtext"><p dir="auto">ご来店のたびにカードをお出しください。</p>
+<p dir="auto">八つのスタンプがそろったら、次のパンを一つ差し上げます。</p></div>
+<p class="terms" dir="auto">一回のお会計につきスタンプ一つ。他のサービスとの併用はできません。</p>
+<div class="rowend"><span></span><span class="serial">KP0005</span></div>
+</div></div></div>
+<div class="pos" data-card="6" style="left:7mm;top:151.5mm"><div class="face back theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2></div></header>
+<div class="backtext"><p dir="auto">ご来店のたびにカードをお出しください。</p>
+<p dir="auto">八つのスタンプがそろったら、次のパンを一つ差し上げます。</p></div>
+<p class="terms" dir="auto">一回のお会計につきスタンプ一つ。他のサービスとの併用はできません。</p>
+<div class="rowend"><span></span><span class="serial">KP0006</span></div>
+</div></div></div>
+<div class="pos" data-card="7" style="left:108mm;top:214.5mm"><div class="face back theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2></div></header>
+<div class="backtext"><p dir="auto">ご来店のたびにカードをお出しください。</p>
+<p dir="auto">八つのスタンプがそろったら、次のパンを一つ差し上げます。</p></div>
+<p class="terms" dir="auto">一回のお会計につきスタンプ一つ。他のサービスとの併用はできません。</p>
+<div class="rowend"><span></span><span class="serial">KP0007</span></div>
+</div></div></div>
+<div class="pos" data-card="8" style="left:7mm;top:214.5mm"><div class="face back theme-noir" style="--cw:89mm;--ch:51mm;--bl:3mm;--k:1.0471;--d:8.4mm;--g:2.4mm;--cols:4"><div class="trim">
+<header class="hd"><span class="mark"><span class="txt" dir="auto">パ</span></span><div class="nm"><h2 class="biz" dir="auto">ことりパン</h2></div></header>
+<div class="backtext"><p dir="auto">ご来店のたびにカードをお出しください。</p>
+<p dir="auto">八つのスタンプがそろったら、次のパンを一つ差し上げます。</p></div>
+<p class="terms" dir="auto">一回のお会計につきスタンプ一つ。他のサービスとの併用はできません。</p>
+<div class="rowend"><span></span><span class="serial">KP0008</span></div>
+</div></div></div>
+</section></div>
+<script>(function(){function over(f){var t=f.querySelector('.trim');var b=f.querySelector('.backtext');return !!t&&(t.scrollHeight>t.clientHeight+1||t.scrollWidth>t.clientWidth+1||(b&&b.scrollHeight>b.clientHeight+1));}function fit(){var bad=0;document.querySelectorAll('.face').forEach(function(f){var s=1;f.style.setProperty('--scale','1');while(over(f)&&s>0.56){s=Math.round((s-0.03)*100)/100;f.style.setProperty('--scale',String(s));}f.setAttribute('data-scale',String(s));if(over(f))bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

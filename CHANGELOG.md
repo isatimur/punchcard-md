@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to this project are listed here.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-14
+
+First release.
+
+### Added
+
+- Agent skill `punchcard-md` for Claude Code, Cursor, Codex and other agents. The skill asks for missing details, writes a JSON file, validates it, shows theme previews and renders the sheets.
+- Zero-dependency Node CLI (Node 20 or newer) with the commands `validate`, `render`, `preview`, `pdf` and `themes`.
+- Sheets on A4 and US Letter with a 3 mm bleed and crop marks. Front and back pages mirror for a long-edge duplex flip.
+- Three card sizes (business, credit, square), eight built-in stamp icons or a text mark, and sequential serial numbers with a prefix.
+- Five themes: `roast`, `neon`, `noir`, `riso` and `botanic`.
+- Right-to-left pages for Arabic, Hebrew, Persian and Urdu. All user text is escaped.
+- Website on GitHub Pages, built from real engine output.

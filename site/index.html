@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punchcard · Give your agent your reward, get loyalty punch cards to print and cut.</title>
+<meta name="description" content="Give your agent your reward, get loyalty punch cards to print and cut. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/punchcard-md/">
+<meta name="theme-color" content="#fbf0e2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Punchcard">
+<meta property="og:description" content="Give your agent your reward, get loyalty punch cards to print and cut.">
+<meta property="og:url" content="https://isatimur.github.io/punchcard-md/">
+<meta property="og:image" content="https://isatimur.github.io/punchcard-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Punchcard: kraft loyalty cards with stamp circles, printed on a sheet with crop marks.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="punchcard home">punchcard</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/punchcard-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <svg class="mark-ticks" viewBox="0 0 54 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 38 14 30M14 18 22 28M34 8 32 22" transform="translate(4 -2)"/></svg>
+        <h1>Give your agent your reward, get loyalty punch cards to print and cut<i>.</i></h1>
+        <p class="lede">Duplex sheets with crop marks and serial numbers.</p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/isatimur/punchcard-md">View on GitHub</a>
+          <a class="btn btn-quiet" href="#install">Install in seconds</a>
+        </div>
+        <ul class="chips">
+          <li><i></i>Open-source</li>
+          <li><i></i>Zero dependencies</li>
+          <li><i></i>Agent skill</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="cup" aria-hidden="true"></div>
+      <a href="examples/juniper-row-coffee-roast.html"><img class="sheet-photo" src="shots/sheet.jpg" width="1588" height="2246" alt="A printed A4 sheet of eight kraft loyalty cards for a fictional coffee shop, with crop marks at every corner and the first card already punched three times"></a>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="what-title">
+    <div class="wrap">
+      <h2 id="what-title">What it does</h2>
+      <ul class="facts">
+        <li><b>Your rule in.</b> Name the business, the reward and how many stamps. The agent asks only for what is missing.</li>
+        <li><b>Sheets out.</b> Cards on A4 or US Letter, with a 3 mm bleed and crop marks at every corner.</li>
+        <li><b>Duplex that lines up.</b> Each back sits behind its front. Print double-sided, flip on the long edge.</li>
+        <li><b>Numbered.</b> Every card gets its own serial number, with a prefix you choose.</li>
+        <li><b>No dependencies.</b> One Node script. Playwright is optional, for PDF export.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap how-grid">
+      <div>
+        <h2 id="how-title">Ask your agent</h2>
+        <blockquote class="ask">“Make 200 punch cards for my coffee shop. Buy seven, the eighth is free. Use a coffee cup.”</blockquote>
+      </div>
+      <ol class="steps">
+        <li>Collects the reward rule, the stamp count and the card size.</li>
+        <li>Writes and validates a small JSON file, then shows five themes.</li>
+        <li>Renders sheets you print, cut along the marks and hand out.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="themes" class="band" aria-labelledby="themes-title">
+    <div class="wrap">
+      <h2 id="themes-title">Five themes</h2>
+      <p class="section-lede">Front and back of the same card in every theme. Each image is real output from the engine.</p>
+      <div class="themes">
+        <figure>
+          <a href="examples/juniper-row-coffee-roast.html"><img src="shots/roast.jpg" width="1496" height="432" loading="lazy" alt="Roast theme: kraft paper, oxblood ink and a heavy serif, front with eight stamp circles and a back with the terms"></a>
+          <figcaption><b>roast</b> Kraft paper, oxblood ink, soft heavy serif.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/juniper-row-coffee-neon.html"><img src="shots/neon.jpg" width="1496" height="432" loading="lazy" alt="Neon theme: mint card with hard black outlines, a hard shadow and pink stamps"></a>
+          <figcaption><b>neon</b> Mint, hard outlines, hot pink stamps.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/juniper-row-coffee-noir.html"><img src="shots/noir.jpg" width="1496" height="432" loading="lazy" alt="Noir theme: charcoal card with gold hairlines and spaced serif capitals"></a>
+          <figcaption><b>noir</b> Charcoal, gold hairlines, spaced capitals.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/juniper-row-coffee-riso.html"><img src="shots/riso.jpg" width="1496" height="432" loading="lazy" alt="Riso theme: blue and fluorescent pink, a little off register, with halftone dots"></a>
+          <figcaption><b>riso</b> Two-colour print, off register, halftone dots.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/juniper-row-coffee-botanic.html"><img src="shots/botanic.jpg" width="1496" height="432" loading="lazy" alt="Botanic theme: sage card in an arched frame with forest ink and a display serif"></a>
+          <figcaption><b>botanic</b> Sage, an arched frame, forest ink.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title">Examples</h2>
+      <p class="section-lede">Seven invented shops, each with a full sheet. Open one to see the pages you would print.</p>
+      <ul class="examples">
+        <li><a href="examples/juniper-row-coffee-roast.html">Juniper Row Coffee<span>Cup icon, 8 stamps, business cards</span></a></li>
+        <li><a href="examples/wet-nose-grooming-neon.html">Wet Nose Grooming<span>Paw icon, 10 stamps, credit size</span></a></li>
+        <li><a href="examples/marlow-and-finch-barbers-noir.html">Marlow &amp; Finch<span>Scissors icon, 6 stamps</span></a></li>
+        <li><a href="examples/vinyl-alley-records-riso.html">Vinyl Alley<span>Text mark, 10 stamps, square</span></a></li>
+        <li><a href="examples/thistle-and-fern-plants-botanic.html">Thistle &amp; Fern<span>Leaf icon, 12 stamps, in Portuguese</span></a></li>
+        <li><a href="examples/olive-bakery-ar-roast.html">مخبز الزيتون<span>Right to left, in Arabic</span></a></li>
+        <li><a href="examples/kotori-pan-ja-botanic.html">ことりパン<span>Japanese text, 8 stamps</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" class="band" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/punchcard-md
+/plugin install punchcard-md@punchcard-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/punchcard-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/punchcard-md render cards.json --out cards.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">punchcard</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/punchcard-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

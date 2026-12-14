@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/punchcard-md/main/schema/punchcard-md.schema.json",
+  "business": "Juniper Row Coffee",
+  "tagline": "Small-batch roasters · Fernhill Lane",
+  "reward": "Buy 7 drinks, the 8th is on us.",
+  "stamps": 8,
+  "icon": "cup",
+  "specimen": 3,
+  "terms": "One stamp per drink. No cash value. Lost cards cannot be replaced.",
+  "back": "Hand this card over with every order.\n\nPunch all eight circles and your next drink is free.",
+  "size": "business",
+  "paper": "a4",
+  "cards": 16,
+  "start": 1,
+  "prefix": "JR-",
+  "theme": "roast",
+  "lang": "en"
+}

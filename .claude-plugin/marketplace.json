@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "punchcard-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Give your agent your reward, get loyalty punch cards to print and cut. Install via /plugin marketplace add isatimur/punchcard-md or npx skills add isatimur/punchcard-md.",
+  "plugins": [
+    {
+      "name": "punchcard-md",
+      "source": "./",
+      "description": "punchcard-md skill: rough notes → JSON → validate → theme previews → one print-ready HTML file.",
+      "homepage": "https://isatimur.github.io/punchcard-md/",
+      "license": "MIT",
+      "keywords": ["print", "html", "pdf", "agent-skill"]
+    }
+  ]
+}

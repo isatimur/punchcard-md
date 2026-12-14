@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Punchcard",
+      "description": "Give your agent your reward, get loyalty punch cards to print and cut.",
+      "skills": ["punchcard-md"]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "business": "Wet Nose Grooming",
+  "tagline": "Dog wash and trim · Orchard Mews",
+  "reward": "Ten washes, the next one is free.",
+  "stamps": 10,
+  "icon": "paw",
+  "specimen": 4,
+  "terms": "One stamp per full groom. Call 07700 900123 to book.",
+  "back": "Show this card at the desk after each visit.\n\nWe punch a paw for every wash. Fill all ten and your next wash is free.",
+  "size": "credit",
+  "paper": "a4",
+  "cards": 10,
+  "start": 101,
+  "prefix": "WN",
+  "theme": "neon",
+  "lang": "en"
+}

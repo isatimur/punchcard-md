@@ -1,0 +1,17 @@
+{
+  "business": "Vinyl Alley",
+  "tagline": "Used records and tapes",
+  "reward": "Ten records bought, one from the bargain crate is free.",
+  "stamps": 10,
+  "iconText": "33",
+  "specimen": 5,
+  "terms": "Bargain crate only. Staff pick the stamp, you pick the record.",
+  "back": "Dig around. Ask questions.\n\nEvery record you buy earns one punch. Ten punches and you take one home from the bargain crate.",
+  "size": "square",
+  "paper": "a4",
+  "cards": 8,
+  "start": 1,
+  "prefix": "VA",
+  "theme": "riso",
+  "lang": "en"
+}

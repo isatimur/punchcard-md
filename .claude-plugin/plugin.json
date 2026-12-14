@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "punchcard-md",
+  "displayName": "Punchcard",
+  "version": "0.1.0",
+  "description": "Give your agent your reward, get loyalty punch cards to print and cut. One HTML file, print-ready, with themes. Install: /plugin marketplace add isatimur/punchcard-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/punchcard-md/",
+  "repository": "https://github.com/isatimur/punchcard-md",
+  "license": "MIT",
+  "keywords": ["print", "html", "pdf", "agent-skill", "claude-code", "claude-skill"]
+}

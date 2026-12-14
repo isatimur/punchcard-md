@@ -1,0 +1,17 @@
+{
+  "business": "Marlow & Finch",
+  "tagline": "Barbers · Est. on Quay Street",
+  "reward": "Your sixth cut is on the house.",
+  "stamps": 6,
+  "icon": "scissors",
+  "specimen": 2,
+  "terms": "Valid for cuts only. Present the card before you sit.",
+  "back": "Walk-ins welcome, appointments preferred.\n\nWe punch the card after every cut. Collect six punches and the sixth cut is free.",
+  "size": "business",
+  "paper": "a4",
+  "cards": 8,
+  "start": 1,
+  "prefix": "MF",
+  "theme": "noir",
+  "lang": "en"
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/punchcard-md/main/schema/punchcard-md.schema.json",
+  "title": "Punchcard",
+  "description": "A loyalty punch card: the business, the reward rule and the print layout. Rendered to sheets with crop marks, front and back pages for duplex printing.",
+  "type": "object",
+  "required": ["business", "reward"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "business": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The business name on both sides of the card." },
+    "tagline": { "type": "string", "maxLength": 50, "description": "A short line under the name, such as the trade or the street." },
+    "reward": { "type": "string", "minLength": 1, "maxLength": 60, "description": "The reward rule in the customer's words, such as \"Buy 7, the 8th is free.\"" },
+    "stamps": { "type": "integer", "minimum": 3, "maximum": 20, "default": 8, "description": "How many stamp circles the card holds. The last one is the reward." },
+    "icon": { "enum": ["cup", "scissors", "leaf", "bread", "bike", "paw", "star", "heart"], "default": "star", "description": "A built-in stamp icon." },
+    "iconText": { "type": "string", "maxLength": 2, "description": "One or two characters as the stamp mark, in place of an icon." },
+    "specimen": { "type": "integer", "minimum": 0, "maximum": 20, "default": 0, "description": "Punch this many circles on the first card, to show how a used card looks." },
+    "terms": { "type": "string", "maxLength": 200, "description": "The small print on the back." },
+    "back": { "type": "string", "maxLength": 400, "description": "Text for the back. A blank line starts a paragraph; lines that start with \"- \" form a list. Empty: the reward shows." },
+    "size": { "enum": ["business", "credit", "square"], "default": "business", "description": "business 89 x 51 mm, credit 85.6 x 54 mm, square 60 x 60 mm." },
+    "paper": { "enum": ["a4", "letter"], "default": "a4", "description": "The sheet. Portrait." },
+    "cards": { "type": "integer", "minimum": 1, "maximum": 500, "description": "How many cards to print. Default: one full sheet." },
+    "start": { "type": "integer", "minimum": 0, "maximum": 99999, "default": 1, "description": "The first serial number." },
+    "prefix": { "type": "string", "maxLength": 6, "description": "Text before every serial number, such as \"JR-\"." },
+    "theme": { "enum": ["roast", "neon", "noir", "riso", "botanic"], "default": "roast" },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the page right to left."
+    }
+  }
+}

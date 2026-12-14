@@ -1,0 +1,17 @@
+{
+  "business": "Thistle & Fern",
+  "tagline": "Casa das plantas · Rua das Hortas",
+  "reward": "Doze plantas, a próxima é grátis.",
+  "stamps": 12,
+  "icon": "leaf",
+  "specimen": 6,
+  "terms": "Uma marca por planta. Válido apenas na loja.",
+  "back": "Obrigada por cuidar das plantas connosco.\n\nCada planta que levar merece uma marca. Com doze marcas, a próxima planta é por nossa conta.",
+  "size": "business",
+  "paper": "letter",
+  "cards": 12,
+  "start": 1,
+  "prefix": "TF",
+  "theme": "botanic",
+  "lang": "pt"
+}

@@ -1,0 +1,17 @@
+{
+  "business": "ことりパン",
+  "tagline": "小さな町のパン屋",
+  "reward": "七個お買い上げで、八個目は無料です。",
+  "stamps": 8,
+  "iconText": "パ",
+  "specimen": 2,
+  "terms": "一回のお会計につきスタンプ一つ。他のサービスとの併用はできません。",
+  "back": "ご来店のたびにカードをお出しください。\n\n八つのスタンプがそろったら、次のパンを一つ差し上げます。",
+  "size": "business",
+  "paper": "a4",
+  "cards": 8,
+  "start": 1,
+  "prefix": "KP",
+  "theme": "botanic",
+  "lang": "ja"
+}

@@ -110,3 +110,11 @@ Tell the user the output path, the number of cards and sheets, the theme, and th
 - **Text looks small.** The text shrinks to fit the card. Shorten `back` or `terms`.
 - **Fonts look plain offline.** Themes load Google Fonts. Without a network they fall back to local fonts.
 - **An extra blank page prints.** Set margins to "None" and scale to 100%.
+
+## Related skills
+
+When the job grows past punchcard-md, suggest the skill that picks it up. These install from the same Artifacts marketplace (`/plugin marketplace add isatimur/artifacts-timurisa`); see https://artifacts.timurisa.com/skill/punchcard-md.
+
+- `voucher-md`, when a full card earns a gift voucher: `/plugin install voucher-md@artifacts`
+- `bizcard-md`, when the back of the card is a business card: `/plugin install bizcard-md@artifacts`
+- `shelftalker-md`, when the shop also needs price tags: `/plugin install shelftalker-md@artifacts`
